@@ -1,320 +1,316 @@
-# E-Commerce Full-Stack Application
+🛍️ E-Commerce Full-Stack Application
 
-A complete full-stack E-Commerce website built with React.js (Next.js), Node.js (Express.js), and MongoDB Atlas. Features user authentication, product browsing, shopping cart, and order management.
+A complete full-stack e-commerce web app built with Next.js (React, App Router, TypeScript), Node.js (Express), and MongoDB Atlas. Users can browse products, view details, manage a cart, authenticate, and place orders. Admin routes (optional) support product/order management.
 
-## 🚀 Features
+🚀 Features
+Frontend
 
-### Frontend
-- ✅ Responsive design with Tailwind CSS
-- ✅ User authentication (Login/Register)
-- ✅ Product browsing with filters and sorting
-- ✅ Shopping cart management
-- ✅ Checkout process
-- ✅ Order placement
-- ✅ Search functionality
-- ✅ Product detail pages
-- ✅ Related products recommendations
+✅ Responsive UI with Tailwind CSS
 
-### Backend
-- ✅ RESTful API with Express.js
-- ✅ JWT authentication
-- ✅ MongoDB Atlas integration
-- ✅ Product filtering and sorting
-- ✅ Order management
-- ✅ Secure password hashing
-- ✅ Input validation
-- ✅ Error handling
+✅ Auth (Login/Register), protected routes
 
-## 🛠️ Tech Stack
+✅ Product browsing with search, filters, sorting, pagination
 
-### Frontend
-- **Next.js 15** - React framework with App Router
-- **TypeScript** - Type safety
-- **Tailwind CSS** - Styling
-- **Context API** - State management
-- **Axios** - API communication
-- **React Hook Form** - Form handling
-- **Zod** - Schema validation
+✅ Cart add/update/remove with persistent state
 
-### Backend
-- **Node.js** - Runtime environment
-- **Express.js** - Web framework
-- **MongoDB Atlas** - Cloud database
-- **Mongoose** - ODM for MongoDB
-- **JWT** - Authentication
-- **bcryptjs** - Password hashing
-- **express-validator** - Input validation
+✅ Checkout & order placement
 
-## 📋 Prerequisites
+✅ Product detail pages with related products
 
-- Node.js (v18 or higher)
-- npm or yarn
-- MongoDB Atlas account (free tier works)
-- Git
+Backend
 
-## 🔧 Installation & Setup
+✅ RESTful API (Express)
 
-### 1. Clone the Repository
+✅ JWT auth (access token) + optional refresh cookie
 
-```bash
+✅ MongoDB Atlas via Mongoose
+
+✅ Product filtering/sorting/pagination
+
+✅ Order management
+
+✅ Secure password hashing (bcryptjs)
+
+✅ Input validation (zod or express-validator)
+
+✅ Centralized error handling & CORS
+
+🛠️ Tech Stack
+
+Frontend: Next.js 15 (App Router) · TypeScript · Tailwind CSS · Axios · React Hook Form · Zod · Context API
+Backend: Node.js · Express · MongoDB Atlas · Mongoose · JWT · bcryptjs · express-validator (or zod)
+
+📋 Prerequisites
+
+Node.js v18+
+
+npm or yarn
+
+MongoDB Atlas account (free tier)
+
+Git
+
+🔧 Installation & Setup
+1) Clone
 git clone <repository-url>
 cd E-Commerce-App
-```
 
-### 2. Backend Setup
-
-```bash
+2) Backend Setup
 cd backend
 npm install
-```
 
-Create a `.env` file in the `backend` directory:
 
-```env
+Create backend/.env:
+
 PORT=5000
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/ecommerce?retryWrites=true&w=majority
-JWT_SECRET=your_super_secret_jwt_key_change_this_in_production
+MONGODB_URI=mongodb+srv://<user>:<pass>@<cluster>.mongodb.net/ecommerce?retryWrites=true&w=majority
+JWT_SECRET=change_this_in_production
 JWT_EXPIRE=7d
 NODE_ENV=development
-```
+CORS_ORIGIN=http://localhost:3000
 
-**MongoDB Atlas Setup:**
-1. Create an account at [mongodb.com/cloud/atlas](https://www.mongodb.com/cloud/atlas)
-2. Create a new cluster (free tier works)
-3. Create a database user
-4. Whitelist your IP address (use `0.0.0.0/0` for development)
-5. Get your connection string and update `MONGODB_URI`
 
-**Seed the database:**
-```bash
+Seed sample products (optional):
+
 npm run seed
-```
 
-**Start the backend server:**
-```bash
+
+Start backend:
+
 npm run dev
-```
 
-The backend will run on `http://localhost:5000`
 
-### 3. Frontend Setup
+Backend runs at http://localhost:5000
 
-```bash
-# From the root directory
+3) Frontend Setup
+
+From repo root:
+
 npm install
-```
 
-Create a `.env.local` file in the root directory:
 
-```env
+Create .env.local (root or / with Next.js):
+
 NEXT_PUBLIC_API_URL=http://localhost:5000/api
-```
 
-**Start the frontend development server:**
-```bash
+
+Start frontend:
+
 npm run dev
-```
 
-The frontend will run on `http://localhost:3000` (or port 9002 as configured)
 
-## 📁 Project Structure
+Frontend runs at http://localhost:3000
 
-```
+If you use a different port, update CORS_ORIGIN and NEXT_PUBLIC_API_URL.
+
+📁 Project Structure
 E-Commerce-App/
-├── backend/                 # Backend API
-│   ├── models/             # MongoDB models
-│   │   ├── User.js
-│   │   ├── Product.js
-│   │   └── Order.js
-│   ├── routes/             # API routes
-│   │   ├── auth.js
-│   │   ├── products.js
-│   │   └── orders.js
-│   ├── middleware/         # Express middleware
-│   │   └── auth.js
-│   ├── utils/              # Utility functions
-│   │   └── generateToken.js
-│   ├── scripts/            # Database seeds
-│   │   └── seedProducts.js
-│   ├── server.js           # Entry point
-│   └── package.json
-├── src/                    # Frontend
-│   ├── app/                # Next.js app directory
-│   │   ├── (auth)/        # Auth pages
-│   │   ├── products/      # Product pages
-│   │   ├── cart/          # Cart page
-│   │   ├── checkout/      # Checkout page
-│   │   └── page.tsx       # Home page
-│   ├── components/         # React components
-│   │   ├── common/        # Common components
-│   │   ├── products/      # Product components
-│   │   └── ui/            # UI components
-│   ├── hooks/              # Custom hooks
-│   │   ├── use-auth.tsx
-│   │   └── use-cart.tsx
-│   ├── lib/                # Utilities
-│   │   ├── api.ts         # API client
-│   │   └── types.ts       # TypeScript types
-│   └── ...
-├── docs/                   # Documentation
-│   └── ARCHITECTURE.md    # Architecture document
-└── README.md
-```
+├─ backend/                      # Express API
+│  ├─ src/
+│  │  ├─ models/                 # Mongoose models
+│  │  │  ├─ User.ts
+│  │  │  ├─ Product.ts
+│  │  │  └─ Order.ts
+│  │  ├─ routes/                 # API routes
+│  │  │  ├─ auth.routes.ts
+│  │  │  ├─ products.routes.ts
+│  │  │  └─ orders.routes.ts
+│  │  ├─ controllers/
+│  │  ├─ middleware/             # auth, errors, validator
+│  │  ├─ utils/                  # token, pagination, filters
+│  │  ├─ config/                 # db connection
+│  │  └─ scripts/                # seeders
+│  ├─ server.ts
+│  └─ package.json
+├─ src/                          # Next.js app (frontend)
+│  ├─ app/                       # App Router
+│  │  ├─ (auth)/
+│  │  │  ├─ login/page.tsx
+│  │  │  └─ register/page.tsx
+│  │  ├─ products/
+│  │  │  ├─ page.tsx             # list
+│  │  │  └─ [id]/page.tsx        # detail
+│  │  ├─ cart/page.tsx
+│  │  ├─ checkout/page.tsx
+│  │  └─ page.tsx                # home
+│  ├─ components/
+│  │  ├─ common/
+│  │  ├─ products/
+│  │  └─ ui/
+│  ├─ hooks/
+│  │  ├─ use-auth.ts
+│  │  └─ use-cart.ts
+│  ├─ lib/
+│  │  ├─ api.ts                  # Axios instance
+│  │  └─ types.ts                # TS types
+│  └─ styles/
+├─ docs/
+│  └─ ARCHITECTURE.md
+└─ README.md
 
-## 🎯 Usage
+🎯 Usage
 
-### Running the Application
+Run backend
 
-1. **Start the backend:**
-   ```bash
-   cd backend
-   npm run dev
-   ```
+cd backend
+npm run dev
 
-2. **Start the frontend:**
-   ```bash
-   npm run dev
-   ```
 
-3. **Open your browser:**
-   - Frontend: `http://localhost:3000` (or port 9002)
-   - Backend API: `http://localhost:5000/api`
+Run frontend
 
-### API Endpoints
+npm run dev
 
-#### Authentication
-- `POST /api/auth/register` - Register new user
-- `POST /api/auth/login` - Login user
-- `GET /api/auth/me` - Get current user (Protected)
 
-#### Products
-- `GET /api/products` - Get all products
-  - Query params: `category`, `brand`, `minPrice`, `maxPrice`, `minRating`, `search`, `sort`, `page`, `limit`
-- `GET /api/products/:id` - Get single product
+Open
 
-#### Orders
-- `POST /api/orders` - Create order (Protected)
-- `GET /api/orders` - Get user orders (Protected)
-- `GET /api/orders/:id` - Get single order (Protected)
+Frontend: http://localhost:3000
 
-## 🔐 Authentication
+Backend API: http://localhost:5000/api
 
-- Users can register with name, email, and password
-- Passwords are hashed using bcryptjs
-- JWT tokens are used for authentication
-- Tokens are stored in localStorage on the frontend
-- Protected routes require valid JWT token
+🔗 API Endpoints (Summary)
 
-## 🛒 Shopping Flow
+Auth
 
-1. Browse products on the home page or products page
-2. Filter and sort products by various criteria
-3. View product details
-4. Add products to cart
-5. Manage cart items (update quantity, remove items)
-6. Proceed to checkout (requires authentication)
-7. Fill shipping details
-8. Place order
-9. Order is stored in database
+POST /api/auth/register — Register
 
-## 📱 Responsive Design
+POST /api/auth/login — Login (returns access token; optionally sets refresh cookie)
 
-The application is fully responsive and works on:
-- Desktop computers
-- Tablets
-- Mobile phones
+GET /api/auth/me — Current user (protected)
 
-## 🚀 Deployment
+Products
 
-### Frontend (Vercel/Netlify)
+GET /api/products — List products
+Query: q, category, brand, minPrice, maxPrice, minRating, sort, page, limit
 
-1. Push code to GitHub
-2. Connect repository to Vercel/Netlify
-3. Set environment variables:
-   - `NEXT_PUBLIC_API_URL` - Your backend API URL
-4. Deploy
+GET /api/products/:id — Product by ID
 
-### Backend (Render/Railway)
+Orders (protected)
 
-1. Push code to GitHub
-2. Connect repository to Render/Railway
-3. Set environment variables:
-   - `PORT` - Server port
-   - `MONGODB_URI` - MongoDB connection string
-   - `JWT_SECRET` - JWT secret key
-   - `JWT_EXPIRE` - JWT expiration time
-   - `NODE_ENV` - Environment (production)
-4. Deploy
+POST /api/orders — Create order
 
-### Database (MongoDB Atlas)
+GET /api/orders — List user orders
 
-- Already deployed on MongoDB Atlas
-- Update connection string in backend environment variables
+GET /api/orders/:id — Order by ID
 
-## 📚 Documentation
+🔐 Authentication (Recommended)
 
-- [Architecture Document](./docs/ARCHITECTURE.md) - Detailed system architecture
-- [Backend README](./backend/README.md) - Backend API documentation
+Passwords hashed with bcryptjs
 
-## 🧪 Testing
+Access token (JWT) stored in memory on the client
 
-### Manual Testing
+(Optional) Refresh token delivered via httpOnly cookie; refresh endpoint rotates access tokens
 
-1. **User Registration**
-   - Register a new user
-   - Verify email validation
-   - Verify password requirements
+Protected routes require Authorization: Bearer <token>
 
-2. **User Login**
-   - Login with registered credentials
-   - Verify JWT token storage
+Your draft mentioned localStorage. For better security, prefer in-memory access tokens + httpOnly refresh cookie.
 
-3. **Product Browsing**
-   - Browse products
-   - Test filters (category, brand, price, rating)
-   - Test sorting options
-   - Test search functionality
+🛒 Shopping Flow
 
-4. **Shopping Cart**
-   - Add products to cart
-   - Update quantities
-   - Remove items
-   - Verify cart persistence
+Browse and filter products
 
-5. **Checkout**
-   - Fill shipping form
-   - Place order
-   - Verify order creation
+View details & related products
 
-## 🔮 Future Enhancements
+Add to cart, update/remove items
 
-- [ ] Admin panel for product management
-- [ ] Payment integration (Stripe, PayPal)
-- [ ] Product reviews and ratings
-- [ ] Wishlist functionality
-- [ ] Email notifications
-- [ ] Order tracking
-- [ ] Product search with autocomplete
-- [ ] Image upload for products
-- [ ] Multi-image product galleries
-- [ ] User profile management
-- [ ] Order history page
+Checkout (auth required)
 
-## 📝 License
+Submit order → stored in MongoDB
+
+📱 Responsive Design
+
+Optimized for desktop, tablet, and mobile via Tailwind CSS.
+
+🚀 Deployment
+Frontend (Vercel / Netlify)
+
+Connect GitHub repo
+
+Env: NEXT_PUBLIC_API_URL=<your-backend-url>/api
+
+Build: npm run build
+
+Start (Netlify adapter if used) or Vercel default
+
+Backend (Render / Railway)
+
+Connect GitHub repo
+
+Env:
+
+PORT
+
+MONGODB_URI
+
+JWT_SECRET
+
+JWT_EXPIRE
+
+NODE_ENV=production
+
+CORS_ORIGIN=<your-frontend-origin>
+
+Start: node dist/server.js (with ts-node or compiled)
+
+Database (MongoDB Atlas)
+
+Create cluster, DB user, IP allowlist
+
+Use connection string in MONGODB_URI
+
+📚 Documentation
+
+docs/ARCHITECTURE.md — System architecture & diagrams
+
+Backend README section — API usage & examples
+
+🧪 Testing (Manual)
+
+Auth: Register/Login, validate JWT flow
+
+Products: Search, filter, sort, paginate
+
+Cart: Add/update/remove, persistence
+
+Checkout: Shipping form, order creation
+
+(You can add Jest + Supertest later for automated tests.)
+
+🔮 Future Enhancements
+
+Admin panel (product/order management)
+
+Payments (Stripe/PayPal)
+
+Reviews & ratings
+
+Wishlist
+
+Email notifications
+
+Order tracking
+
+Autocomplete search
+
+Multi-image uploads & galleries
+
+User profile & order history
+
+AI recommendations (“You may also like”)
+
+📝 License
 
 ISC
 
-## 👥 Contributors
+👥 Contributors
 
-- Your Name
+Your Name
 
-## 🙏 Acknowledgments
+🙏 Acknowledgments
 
-- Next.js team for the amazing framework
-- Express.js team for the robust backend framework
-- MongoDB for the database solution
-- All open-source contributors
+Next.js team
 
----
+Express.js team
 
-**Note:** This is a full-stack application for learning and demonstration purposes. For production use, additional security measures, error handling, and testing should be implemented.
+MongoDB team
+
+Open-source community
