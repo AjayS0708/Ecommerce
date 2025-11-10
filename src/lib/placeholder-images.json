@@ -1,0 +1,106 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-image-1",
+      "description": "Stylish living room with modern furniture",
+      "imageUrl": "https://images.unsplash.com/photo-1705321963943-de94bb3f0dd3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBsaXZpbmclMjByb29tfGVufDB8fHx8MTc2MjY3MzA1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern living room"
+    },
+    {
+      "id": "product-1",
+      "description": "A modern, sleek black watch on a wrist",
+      "imageUrl": "https://images.unsplash.com/photo-1730463527127-dd17dc3f0193?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzbGVlayUyMHdhdGNofGVufDB8fHx8MTc2MjY4Njc3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sleek watch"
+    },
+    {
+      "id": "product-2",
+      "description": "Comfortable and stylish brown leather boots",
+      "imageUrl": "https://images.unsplash.com/photo-1602250523361-ff299f086e1e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxsZWF0aGVyJTIwYm9vdHN8ZW58MHx8fHwxNzYyNzYwNjI4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "leather boots"
+    },
+    {
+      "id": "product-3",
+      "description": "A minimalist white ceramic vase with a single leaf",
+      "imageUrl": "https://images.unsplash.com/photo-1526198049595-f32cde2a219d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjZXJhbWljJTIwdmFzZXxlbnwwfHx8fDE3NjI2OTI4NDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ceramic vase"
+    },
+    {
+      "id": "product-4",
+      "description": "A pair of high-quality wireless headphones",
+      "imageUrl": "https://images.unsplash.com/photo-1657223144998-e5aa4fa2db7c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3aXJlbGVzcyUyMGhlYWRwaG9uZXN8ZW58MHx8fHwxNzYyNzQzMTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wireless headphones"
+    },
+    {
+      "id": "product-5",
+      "description": "A classic hardcover book with a leather cover",
+      "imageUrl": "https://images.unsplash.com/photo-1622006816342-36fe7754b0c9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoYXJkY292ZXIlMjBib29rfGVufDB8fHx8MTc2Mjc2MDYyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hardcover book"
+    },
+    {
+      "id": "product-6",
+      "description": "A designer black leather backpack",
+      "imageUrl": "https://images.unsplash.com/photo-1597708724657-6b294dc5a3af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsZWF0aGVyJTIwYmFja3BhY2t8ZW58MHx8fHwxNzYyNzQ4NTcyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "leather backpack"
+    },
+    {
+      "id": "product-7",
+      "description": "A set of three aromatic candles in glass jars",
+      "imageUrl": "https://images.unsplash.com/photo-1649738700397-fed1f408c310?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhcm9tYXRpYyUyMGNhbmRsZXN8ZW58MHx8fHwxNzYyNzI1OTM1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "aromatic candles"
+    },
+    {
+      "id": "product-8",
+      "description": "A modern wooden desk lamp with a warm glow",
+      "imageUrl": "https://images.unsplash.com/photo-1617363020293-62faac14783d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkZXNrJTIwbGFtcHxlbnwwfHx8fDE3NjI2NjM3OTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "desk lamp"
+    },
+    {
+      "id": "product-9",
+      "description": "A premium stainless steel water bottle",
+      "imageUrl": "https://images.unsplash.com/photo-1561041695-d2fadf9f318c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3YXRlciUyMGJvdHRsZXxlbnwwfHx8fDE3NjI2NTYxNjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "water bottle"
+    },
+    {
+      "id": "product-10",
+      "description": "A stylish pair of sunglasses on a flat surface",
+      "imageUrl": "https://images.unsplash.com/photo-1577909698488-3c3705c9c265?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdHlsaXNoJTIwc3VuZ2xhc3Nlc3xlbnwwfHx8fDE3NjI3MDE4MzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stylish sunglasses"
+    },
+    {
+      "id": "product-11",
+      "description": "A vibrant green indoor plant in a pot",
+      "imageUrl": "https://images.unsplash.com/photo-1609061801093-1b7a8a574c69?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxpbmRvb3IlMjBwbGFudHxlbnwwfHx8fDE3NjI3NTk5MzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "indoor plant"
+    },
+    {
+      "id": "product-12",
+      "description": "A high-tech drone hovering mid-air",
+      "imageUrl": "https://images.unsplash.com/photo-1567539565587-43d53979ff0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZHJvbmUlMjBtaWQtYWlyfGVufDB8fHx8MTc2Mjc2MDYyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "drone mid-air"
+    },
+    {
+      "id": "product-13",
+      "description": "A comfortable gray hoodie sweatshirt",
+      "imageUrl": "https://images.unsplash.com/photo-1509300936132-65ad921bad41?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxncmF5JTIwaG9vZGllfGVufDB8fHx8MTc2MjY5NjQ0MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gray hoodie"
+    },
+    {
+      "id": "product-14",
+      "description": "A vintage film camera on a wooden table",
+      "imageUrl": "https://images.unsplash.com/photo-1516961642265-531546e84af2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx2aW50YWdlJTIwY2FtZXJhfGVufDB8fHx8MTc2MjczMzE3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vintage camera"
+    },
+    {
+      "id": "product-15",
+      "description": "A colorful abstract painting on a canvas",
+      "imageUrl": "https://images.unsplash.com/photo-1622542796254-5b9c46ab0d2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWJzdHJhY3QlMjBwYWludGluZ3xlbnwwfHx8fDE3NjI3MTQxNjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract painting"
+    },
+    {
+      "id": "product-16",
+      "description": "A pour-over coffee maker set",
+      "imageUrl": "https://images.unsplash.com/photo-1515442094343-9a10f85a4b79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y29mZmVlJTIwbWFrZXJ8ZW58MHx8fHwxNzYyNzM0MTQxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "coffee maker"
+    }
+  ]
+}

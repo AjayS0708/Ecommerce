@@ -1,0 +1,113 @@
+1.You are a software architect. Define the full scope and functionality for a Full-Stack E-Commerce Website project built using React.js, Node.js with Express, and MongoDB Atlas.  
+List all major modules, user roles (User & Admin), required pages, APIs, and database collections.  
+Output format: detailed structured text suitable for project documentation.
+
+
+2.Generate a detailed technical architecture for a full-stack e-commerce application using React.js, Node.js (Express), and MongoDB Atlas.  
+Include:
+- System components (frontend, backend, database)
+- Data flow between layers
+- Authentication mechanism (JWT)
+- API endpoints
+- Deployment overview
+Use bullet points and flow structure. 
+
+3.Write PlantUML code for a full architecture diagram of an E-Commerce Web App built with:
+Frontend: React.js
+Backend: Node.js + Express.js
+Database: MongoDB Atlas
+Include components like UI, Router, API Gateway, Controllers, Database Collections, Admin Panel, and Deployment (Vercel, Render, MongoDB Atlas).
+
+4.Write a PlantUML sequence diagram showing the full authentication flow:
+1. User enters login credentials in frontend.
+2. Frontend sends POST request to backend.
+3. Backend verifies user in MongoDB.
+4. JWT token generated and returned.
+5. Token stored in localStorage.
+6. User accesses protected routes with token.
+
+5.Create a professional folder structure for a full-stack E-Commerce Website using:
+- React (frontend)
+- Node.js + Express (backend)
+- MongoDB (database)
+Include folders like components, routes, models, controllers, middleware, config, and utils.  
+Show hierarchy in tree format.
+
+
+6.Design MongoDB schemas using Mongoose for:
+1. Users
+2. Products
+3. Orders
+Include fields, datatypes, relationships, and validation rules.  
+Output should be in JavaScript Mongoose model format.
+
+
+7.Generate Node.js Express code for the backend of the E-Commerce Website.
+Include APIs for:
+- User Authentication (Register, Login)
+- Product Listing and Details
+- Cart Management
+- Order Placement and Retrieval
+Use JWT middleware and connect MongoDB with Mongoose.
+
+8.Generate React.js components for:
+- Home Page (featured products)
+- Product List Page
+- Product Detail Page
+- Cart Page
+- Checkout Page
+- Login / Signup Pages
+Use Tailwind CSS and React Router DOM.
+Include API calls with Axios and cart management using Context API.
+
+
+9.Generate a global state management system for the e-commerce app using Context API or Redux Toolkit.
+Features:
+- Add to cart, remove item, update quantity.
+- User login/logout state using JWT.
+- Persistent cart data using localStorage.
+
+10.Generate Express middleware for:
+- JWT Authentication Verification
+- Error Handling
+- Request Logging
+Ensure proper status codes and messages.
+
+11.Write step-by-step deployment instructions for:
+- Frontend on Vercel or Netlify
+- Backend on Render or Railway
+- MongoDB Atlas connection setup
+Include environment variables (.env) and build commands.
+
+12.
+
+12.Generate a professional technical documentation for the Full-Stack E-Commerce Website project.
+Include:
+1. Abstract
+2. System Overview
+3. Architecture Diagram
+4. Tech Stack
+5. Features
+6. API Details
+7. Screenshots Section (placeholder)
+8. Conclusion
+Output as markdown or report-style format.
+
+13.Create a README.md for a Full-Stack E-Commerce Project.
+Sections:
+- Project Title
+- Description
+- Tech Stack
+- Features
+- Setup Instructions
+- API Endpoints
+- Folder Structure
+- Screenshots placeholder
+- License
+
+14Generate Jest + Supertest setup for backend testing.
+Write example test cases for product APIs and authentication APIs.
+
+15.Suggest how to integrate an AI-based recommendation system into the e-commerce project.
+Use collaborative filtering or content-based recommendation.
+Explain data flow and minimal implementation approach.
