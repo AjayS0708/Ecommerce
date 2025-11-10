@@ -141,39 +141,6 @@ npm run dev
 
 Frontend runs at → http://localhost:3000
 
-📁 Project Structure
-E-Commerce-App/
-├── backend/                     # Backend API
-│   ├── models/                  # MongoDB models
-│   │   ├── User.js
-│   │   ├── Product.js
-│   │   └── Order.js
-│   ├── routes/                  # API routes
-│   │   ├── auth.js
-│   │   ├── products.js
-│   │   └── orders.js
-│   ├── middleware/              # Middleware (auth, error)
-│   ├── utils/                   # Utility functions
-│   ├── scripts/                 # Database seeds
-│   ├── server.js                # Entry point
-│   └── package.json
-│
-├── src/                         # Frontend (Next.js)
-│   ├── app/                     # App Router pages
-│   │   ├── (auth)/              # Auth pages
-│   │   ├── products/            # Product pages
-│   │   ├── cart/                # Cart page
-│   │   ├── checkout/            # Checkout page
-│   │   └── page.tsx             # Home page
-│   ├── components/              # React components
-│   ├── hooks/                   # Custom hooks
-│   ├── lib/                     # API client, types
-│   └── ...
-│
-├── docs/                        # Documentation
-│   └── ARCHITECTURE.md
-└── README.md
-
 🎯 Usage
 Run the Backend
 cd backend
