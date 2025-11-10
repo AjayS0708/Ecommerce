@@ -1,156 +1,184 @@
-1) Full Scope & Functionality (Roles, Modules, Pages, APIs, DB)
-You are a software architect. Define the full scope and functionality for a Full-Stack E-Commerce Website built using React.js, Node.js with Express, and MongoDB Atlas.
+Scope & Functionality (Sharper)
+
+You are a software architect. Define the full scope and functionality for a Full-Stack E-Commerce Website using React.js, Node.js (Express), and MongoDB Atlas.
 List:
-- Major modules (Auth, Products, Cart, Orders, Payments, Admin)
-- User roles (User & Admin)
-- Required pages/screens
-- REST APIs grouped by module
-- Database collections and relationships
-Output format: Detailed, structured text for project documentation (headings, bullet points).
+- Major modules (Auth, Users, Products, Search/Filter, Cart, Orders/Checkout, Payments [placeholder], Admin)
+- User roles & permissions (User, Admin)
+- Required pages/screens (public, authenticated, admin)
+- REST APIs grouped by module (include pagination, sorting, filtering for products)
+- Database collections & relationships (with brief indexes)
+- Non-functional requirements (security, performance, SEO, accessibility)
+Output: Detailed, structured text suitable for project documentation.
 
-2) Technical Architecture (Flow + Components)
-Generate a detailed technical architecture for a full-stack e-commerce application using React.js, Node.js (Express), and MongoDB Atlas.
+
+Technical Architecture (JWT + Refresh + Flow)
+
+Generate a detailed technical architecture for a React + Express + MongoDB e-commerce app.
 Include:
-- System components (frontend, backend, database)
+- System components (frontend, backend, database, CDN/static hosting)
 - Data flow between layers (request/response)
-- Authentication mechanism (JWT access + refresh)
-- API endpoint list (high level)
-- Deployment overview (Vercel frontend, Render/Railway backend, MongoDB Atlas)
-Format: Bullet points with a clear flow structure.
+- Authentication: JWT access + refresh strategy (httpOnly refresh), password hashing, rate limiting
+- High-level API endpoints per module
+- Deployment overview (Vercel frontend, Render/Railway backend, MongoDB Atlas), .env boundaries & CORS
+Format: Bulleted flow with concise diagrams-as-text where useful.
 
-3) PlantUML — Architecture Diagram
-Write PlantUML code for a full architecture diagram of an E-Commerce Web App:
-Frontend: React.js (UI + Router)
-Backend: Node.js + Express.js (API Gateway + Controllers + Middleware)
-Database: MongoDB Atlas (Collections)
-Other: Admin Panel, CDN/Static, Deployment (Vercel, Render, MongoDB Atlas)
-Constraints: Use components and containers with meaningful labels and relationships.
-Output: Valid @startuml ... @enduml block.
 
-4) PlantUML — Auth Sequence Diagram
-Write a PlantUML sequence diagram showing the authentication flow:
-1) User enters login credentials (frontend).
-2) Frontend sends POST /api/auth/login to backend.
-3) Backend verifies user in MongoDB.
-4) Backend generates JWT (access + refresh) and returns.
-5) Frontend stores tokens (httpOnly cookie for refresh or secure storage; access in memory).
-6) User accesses protected routes with Authorization: Bearer <access_token>.
-7) Token refresh flow included (POST /api/auth/refresh).
+PlantUML – Architecture Diagram
+
+Write PlantUML for a full architecture diagram:
+Frontend: React UI, Router, Axios client
+Backend: Express API Gateway, Controllers, Services, Middleware (Auth, Validator, RateLimiter), Mongoose
+Database: MongoDB Atlas collections (users, products, orders, carts)
+Admin Panel, CDN/Static, Deploy (Vercel, Render/Railway, MongoDB Atlas)
+Output a valid @startuml ... @enduml component diagram with relationships.
+
+
+PlantUML – Auth Sequence (with Refresh)
+
+Write a PlantUML sequence diagram for authentication:
+1) User submits login on frontend
+2) POST /api/auth/login → backend
+3) Backend verifies user in MongoDB (bcrypt compare)
+4) Backend returns { accessToken } + sets httpOnly refresh cookie
+5) Frontend stores accessToken in memory; uses interceptor
+6) Access protected route with Authorization: Bearer <accessToken>
+7) If 401 expired → POST /api/auth/refresh using cookie → new accessToken
+8) Logout clears refresh cookie
 Output: Valid @startuml ... @enduml sequence diagram.
 
-5) Folder Structure (Monorepo)
-Create a professional folder structure for a full-stack E-Commerce Website:
-- frontend/ (React)
-- backend/ (Node.js + Express)
-- shared/ (types/utils if needed)
-Include: components, pages, routes, models, controllers, middleware, config, services, utils, tests, scripts, public/assets.
-Output: Hierarchical tree format with brief notes on each folder’s purpose.
 
-6) Mongoose Schemas (Users, Products, Orders)
-Design MongoDB schemas using Mongoose for:
-1) User (name, email, password hash, role, addresses)
-2) Product (name, description, price, images, category, stock, rating)
-3) Order (user, items[{product, qty, price}], totals, status, payment, shipping)
-Include data types, validation rules, indexes, timestamps, refs, pre-save hooks (e.g., hashing).
-Output: JavaScript Mongoose model code for each schema (export default).
+Folder Structure (Monorepo + Tests)
 
-7) Backend — Express APIs (Auth, Products, Cart, Orders)
-Generate Node.js + Express code for the backend.
+Create a professional monorepo folder structure:
+- frontend/ (React, Router, Tailwind, Axios)
+  - src/components, pages, hooks, context(or store), services, utils, assets
+- backend/ (Express)
+  - src/config, models, controllers, routes, middleware, services, utils, tests, seed
+- docs/ (diagrams, specs)
+- .env.example files for both apps
+Show a tree with brief notes for each folder.
+
+
+Mongoose Schemas (Indexed & Validated)
+
+Design Mongoose models for:
+1) User: name, email (unique, index), passwordHash, role, addresses[], createdAt
+2) Product: name (text index), description, price, images[], category, stock, rating, createdAt
+3) Order: user ref, items[{ product ref, qty, price }], totals, status, payment{provider, id}, shippingAddress, createdAt
+Include: validation rules, indexes, timestamps, pre-save hooks for hashing, lean virtuals where relevant.
+Output: JS Mongoose model files (export default ...).
+
+
+Backend – Express APIs (with Validation)
+
+Generate Express backend code:
+- Auth: /api/auth/register, /login, /refresh, /logout, /me
+- Products: /api/products (GET list with pagination/filter/sort), /:id (GET), admin CRUD (POST/PUT/DELETE)
+- Cart: /api/cart (GET/PUT), /add, /remove
+- Orders: /api/orders (POST create, GET mine, GET admin list), /:id
 Include:
-- Auth: /api/auth/register, /api/auth/login, /api/auth/refresh, /api/auth/logout, /api/auth/me
-- Products: /api/products (CRUD with admin guards), /api/products/:id
-- Cart: /api/cart (GET, PUT), /api/cart/add, /api/cart/remove
-- Orders: /api/orders (create, list user), /api/orders/:id
-- Middleware: JWT verify, error handler, request logger
 - MongoDB connection (Mongoose), dotenv, CORS
+- JWT middleware (verify access), role guard (admin)
+- Validation (zod or joi) for inputs
+- Central error handler + request logger + basic rate limiter
 - Scripts: dev with nodemon
-Output: Complete file set (index.js, routes, controllers, models, middleware, config/db.js).
+Output: Full file set (index.js, routes, controllers, services, middleware, config/db.js).
 
-8) Frontend — React Pages & Components
-Generate React.js components/pages using Vite or CRA with Tailwind CSS and React Router:
+
+Frontend – React Pages & Components (Tailwind)
+
+Generate React (Vite or CRA) with Tailwind + React Router:
 Pages:
-- Home (featured products)
-- Product List (filters, pagination)
+- Home (featured/new arrivals)
+- Product List (filters: q, category, min/max price, sort, pagination)
 - Product Detail (gallery, add to cart)
 - Cart (update qty, remove, totals)
-- Checkout (shipping, payment placeholder)
-- Auth (Login / Signup)
+- Checkout (shipping, review, payment placeholder)
+- Auth (Login, Signup)
 - Admin (Products CRUD, Orders overview)
 Include:
-- Axios instance with baseURL + interceptors for JWT
-- Reusable UI components (Navbar, Footer, ProductCard, Loader, ProtectedRoute)
-- API calls wired to backend endpoints
-- Tailwind for responsive UI
+- Axios instance with interceptors (attach access token, refresh on 401)
+- Reusable components: Navbar, Footer, ProductCard, Pagination, ProtectedRoute
+- Responsive Tailwind styles
 
-9) Global State — Context API or Redux Toolkit
-Generate a global state management system for the e-commerce app (choose Context API or Redux Toolkit).
-Features:
-- Cart: add item, remove item, update quantity, clear cart
-- Auth: login, logout, store user + access token, refresh handling
-- Persistence: cart and auth persisted via localStorage (tokens handled securely)
+
+Global State (Redux Toolkit or Context)
+
+Generate global state using Redux Toolkit (preferred) or Context:
+- Slices: auth, cart, products
+- Actions: add/remove/update/clear cart; login/logout/setUser; load products with params
 - Selectors: cartCount, cartTotal
-Output: Store setup, providers, hooks, and usage examples inside pages/components.
+- Persistence: cart in localStorage; access token in memory (refresh via cookie)
+Provide hooks usage examples inside components/pages.
 
-10) Express Middleware (JWT, Errors, Logging)
+
+Middleware Suite (Auth, Errors, Logging, Rate Limit)
+
 Generate Express middleware:
-- auth.js: Verify JWT access token; attach req.user
-- errorHandler.js: Centralized error handling with consistent JSON shape
-- logger.js: Request logging (method, url, status, time)
-Return proper status codes and messages for common errors (401, 403, 404, 409, 422, 500).
+- auth.js: verifyAccessToken, requireAuth, requireAdmin
+- errorHandler.js: consistent JSON errors with codes
+- logger.js: method, url, status, duration
+- rateLimiter.js: basic limiter per IP for auth/product routes
+Return correct status codes (400, 401, 403, 404, 409, 422, 500).
 
-11) Deployment Guide (Vercel/Netlify + Render/Railway + Atlas)
+
+Deployment Guide (Env & CORS specifics)
+
 Write step-by-step deployment instructions:
-- Frontend on Vercel or Netlify (build commands, env vars)
-- Backend on Render or Railway (start command, env vars, CORS)
-- MongoDB Atlas setup (cluster, user, IP allowlist, connection string)
-Include .env examples for both frontend & backend and notes on JWT secrets, CORS, HTTPS.
+- Frontend on Vercel/Netlify (build, env: VITE_API_URL)
+- Backend on Render/Railway (start, health check, env: MONGO_URI, JWT_SECRET, CORS_ORIGIN)
+- MongoDB Atlas: cluster, user, IP allowlist, connection string
+Include sample .env files, production CORS config, HTTPS notes, and build commands.
 
-12) Technical Documentation (Markdown)
-Generate professional technical documentation (Markdown) for the Full-Stack E-Commerce Website.
-Include:
+
+Technical Documentation (Markdown, NFRs)
+
+Generate professional technical documentation (Markdown):
 1) Abstract
 2) System Overview
-3) Architecture Diagram (reference PlantUML)
+3) Architecture Diagram (PlantUML refs)
 4) Tech Stack
 5) Features (User/Admin)
-6) API Details (tables with method, route, auth, body, response)
-7) Data Models (key fields)
-8) Screenshots (placeholders)
-9) Deployment Notes
-10) Conclusion
-Output: Single Markdown doc suitable for /docs/TECHNICAL_DOCS.md.
+6) API Details (tables: method, route, auth, params, body, response)
+7) Data Models (key fields, indexes)
+8) Non-Functional Requirements (security, performance, reliability, accessibility)
+9) Screenshots (placeholders)
+10) Deployment Notes
+11) Conclusion
+Output: /docs/TECHNICAL_DOCS.md.
 
-13) README.md (Project Root)
-Create a README.md for the Full-Stack E-Commerce Project.
-Sections:
-- Title
-- Description
-- Tech Stack
+
+README.md (Polished)
+
+Create a polished README.md:
+- Title, Description
+- Tech Stack badges (placeholders)
 - Features
-- Monorepo Folder Structure
+- Monorepo Structure
 - Environment Variables (.env samples)
-- Local Setup & Run (frontend + backend)
-- API Endpoints (summary)
-- Testing (backend)
+- Local Setup & Run (frontend/backend)
+- API Endpoints summary
+- Testing instructions
 - Deployment
 - Screenshots placeholder
-- License
+- License (MIT default)
 
-14) Testing — Jest + Supertest (Backend)
-Generate Jest + Supertest setup for backend testing.
-Include:
-- Config and scripts
-- Example tests for Auth (register/login) and Products (GET list, GET by id, POST create with admin)
-- In-memory MongoDB setup (mongodb-memory-server) and teardown
-Output: /backend/tests with runnable examples.
 
-15) AI Recommendations Module (Design + Minimal Impl)
-Suggest how to integrate an AI-based recommendation system into the e-commerce project.
-Choose approach: Collaborative filtering or content-based.
-Include:
-- Data needed (events, product meta)
-- Data flow (collect, store, train, serve)
-- Minimal implementation (rule-based similarity now, pluggable ML later)
-- API design: /api/recommendations?userId= or ?productId=
-- Frontend integration points (Home, PDP “You may also like”)
-Output: Short design doc + example backend route + example frontend usage
+Testing – Jest + Supertest + In-memory Mongo
+
+Generate backend test setup with Jest + Supertest:
+- jest.config, scripts in package.json
+- mongodb-memory-server for isolated DB
+- Example tests: Auth (register/login), Products (GET list/by id, admin POST)
+- Setup/teardown utilities
+Output under backend/src/tests with runnable examples.
+
+
+AI Recommendations (Minimal Now, Extensible Later)
+
+Suggest an AI-based recommendation integration:
+- Approach: start with content-based similarity (category, price range, tags); later add collaborative filtering
+- Data flow: collect views/add-to-cart/orders → store events → compute similarities offline → serve via /api/recommendations?userId= or ?productId=
+- Minimal backend route + sample service function (cosine similarity on tag vectors)
+- Frontend integration: "You may also like" on PDP + personalized on Home
+Output: short design + sample route/service + example React usage.
